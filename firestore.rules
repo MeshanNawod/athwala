@@ -1,0 +1,72 @@
+rules_version = '2';
+// Athwala – Firestore security rules.
+// Put the same admin email(s) here as in js/config.js → adminEmails.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.email in ['admin@athwala.lk'] ||
+        get(/databases/$(db)/documents/users/$(me())).data.role == 'admin'
+      );
+    }
+    function only(fields) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields); }
+
+    // Accounts: you read/write your own; you can only pick "user" or "worker". Admins manage all.
+    match /users/{uid} {
+      allow read: if signedIn() && (uid == me() || isAdmin());
+      allow create: if signedIn() && uid == me() && request.resource.data.role in ['user', 'worker'];
+      allow update: if isAdmin() || (signedIn() && uid == me()
+                      && request.resource.data.role in ['user', 'worker']
+                      && request.resource.data.get('blocked', false) == resource.data.get('blocked', false));
+      allow delete: if isAdmin();
+    }
+
+    // Categories: everyone reads, only admins change.
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Workers: everyone reads. A worker writes their own profile (doc id = their uid),
+    // but cannot verify or unblock themselves. Signed-in customers may only update the rating fields.
+    match /workers/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && uid == me()
+                    && request.resource.data.verified == false && request.resource.data.blocked == false;
+      allow update: if isAdmin()
+                    || (signedIn() && uid == me()
+                        && request.resource.data.verified == resource.data.verified
+                        && request.resource.data.blocked == resource.data.blocked
+                        && (resource.data.blocked == false || request.resource.data.online == false))
+                    || (signedIn() && uid != me() && only(['rating', 'ratingCount', 'ratingSum'])
+                        && request.resource.data.ratingCount >= resource.data.ratingCount
+                        && request.resource.data.ratingCount <= resource.data.ratingCount + 1);
+      allow delete: if isAdmin() || (signedIn() && uid == me());
+    }
+
+    // Jobs: everyone reads; signed-in users post as themselves; owner or admin edits/deletes.
+    match /jobs/{id} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == me() && request.resource.data.details.size() <= 500;
+      allow update, delete: if isAdmin() || (signedIn() && resource.data.uid == me());
+    }
+
+    // Reviews: one per customer per worker (id = workerId_uid).
+    match /reviews/{id} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.resource.data.uid == me()
+                            && id == request.resource.data.workerId + '_' + me()
+                            && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 5;
+      allow delete: if isAdmin();
+    }
+
+    // Reports: signed-in users file them; only admins read them.
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.uid == me();
+      allow read, delete: if isAdmin();
+    }
+  }
+}

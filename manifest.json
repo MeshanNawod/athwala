@@ -1,0 +1,13 @@
+{
+  "name": "Athwala – Workers near you",
+  "short_name": "Athwala",
+  "description": "Find carpenters, masons, coconut pluckers, tractors and more near you in Sri Lanka.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#0d5c3f",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

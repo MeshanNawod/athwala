@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Athwala – Find workers near you</title>
+<meta name="description" content="Find carpenters, masons, coconut pluckers, tractors, cleaners and more near you in Sri Lanka. Call them directly.">
+<meta name="theme-color" content="#0d5c3f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/common.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/db.js">
+</head>
+<body>
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker" data-i18n="hero.kicker">Sri Lanka · Local workers</span>
+    <h1><span data-i18n="hero.t1">Find a worker near you,</span> <em data-i18n="hero.t2">right now.</em></h1>
+    <p data-i18n="hero.sub">Pick the work, see who is ready on the map, and call them directly.</p>
+    <div class="acts">
+      <button class="btn yellow" id="heroGps" type="button"><span data-i18n="hero.gps">Use my location</span></button>
+      <a class="btn glass" href="worker.html" data-i18n="hero.join">Join as a worker</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <nav class="quick" aria-label="Shortcuts">
+    <a href="jobs.html#post"><span class="qi" data-ic="plus"></span><b data-i18n="q.post">Post a job</b><small data-i18n="q.post.s">Tell workers what you need</small></a>
+    <a href="jobs.html"><span class="qi" data-ic="jobs"></span><b data-i18n="q.jobs">Jobs near me</b><small data-i18n="q.jobs.s">For workers</small></a>
+    <a href="worker.html"><span class="qi" data-ic="worker"></span><b data-i18n="q.worker">Become a worker</b><small data-i18n="q.worker.s">Free, get calls</small></a>
+    <a href="#finder" id="qReady"><span class="qi" data-ic="bolt"></span><b data-i18n="q.ready">Ready now</b><small id="qReadyN">–</small></a>
+  </nav>
+
+  <section>
+    <div class="section-head"><div><p class="eyebrow" data-i18n="cats.kicker">Start here</p><h2 data-i18n="cats.title">Choose the work</h2></div></div>
+    <div class="tiles" id="tiles"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <section id="finder" class="finder">
+    <div class="mapbox">
+      <div class="map" id="map"><div class="map-loading" data-i18n="loading">Loading…</div></div>
+      <div class="map-overlay"><span class="map-chip" id="locChip"><span class="dot"></span><span id="locText" data-i18n="loc.tapHint">Tip: tap the map to move your pin.</span></span></div>
+      <div class="map-gps"><button class="icon-btn" id="mapGps" type="button" data-i18n-label="hero.gps" aria-label="Use my location"></button></div>
+    </div>
+    <div>
+      <div class="toolbar">
+        <div><h2 id="listTitle" data-i18n="list.title">Nearest workers</h2><div class="muted small" id="listCount"></div></div>
+        <label class="switch"><input type="checkbox" id="readyOnly"> <span data-i18n="list.readyOnly">Ready now only</span></label>
+      </div>
+      <div class="toolbar"><div class="seg" id="sort" role="group">
+        <button type="button" data-sort="near" aria-pressed="true" data-i18n="sort.near">Nearest</button>
+        <button type="button" data-sort="rating" aria-pressed="false" data-i18n="sort.rating">Top rated</button>
+        <button type="button" data-sort="price" aria-pressed="false" data-i18n="sort.price">Lowest price</button>
+      </div></div>
+      <div class="list" id="list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

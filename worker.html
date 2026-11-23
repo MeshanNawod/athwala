@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Athwala – My work</title>
+<meta name="theme-color" content="#0d5c3f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <section id="needLogin" hidden>
+    <div class="empty">
+      <span class="ei" data-ic="worker"></span>
+      <h2 data-i18n="wk.join">Join as a worker</h2>
+      <p data-i18n="wk.needLogin">Log in or create an account to join as a worker.</p>
+      <div class="acts"><a class="btn yellow" href="login.html?mode=up&role=worker&next=worker.html" data-i18n="auth.submitUp">Create account</a>
+        <a class="btn light" href="login.html?next=worker.html" data-i18n="login">Log in</a></div>
+    </div>
+  </section>
+
+  <section id="dash" hidden></section>
+
+  <div class="cols" id="formArea" hidden>
+    <section class="card">
+      <h2 id="formTitle" data-i18n="wk.join">Join as a worker</h2>
+      <p class="muted" id="formSub" data-i18n="wk.joinSub" style="margin:4px 0 16px">Free. People near you find you on the map and call you directly.</p>
+      <form id="wkForm" novalidate>
+        <div class="row2">
+          <div class="f"><label for="w-name" data-i18n="wk.name">Name or business name</label><input id="w-name" maxlength="50" autocomplete="name"></div>
+          <div class="f"><label for="w-phone" data-i18n="jobs.phone">Phone number</label><input id="w-phone" inputmode="tel" maxlength="13" placeholder="07X XXX XXXX" autocomplete="tel"></div>
+        </div>
+        <div class="f"><span class="lb"><span data-i18n="wk.cats">Work you do</span> <span class="hint" data-i18n="wk.catsHint">Pick one or more</span></span><div class="pick" id="w-cats"></div></div>
+        <div class="row2">
+          <div class="f"><label for="w-rate" data-i18n="wk.rate">Your price (Rs.)</label><input id="w-rate" inputmode="numeric" maxlength="7" placeholder="3500"></div>
+          <div class="f"><label for="w-unit" data-i18n="wk.unit">Charged</label><select id="w-unit">
+            <option value="day" data-i18n="unit.day">per day</option><option value="hour" data-i18n="unit.hour">per hour</option><option value="job" data-i18n="unit.job">per job</option><option value="tree" data-i18n="unit.tree">per tree</option><option value="acre" data-i18n="unit.acre">per acre</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="w-exp" data-i18n="wk.exp">Years of experience</label><input id="w-exp" inputmode="numeric" maxlength="2" placeholder="5"></div>
+          <div class="f"><label for="w-radius" data-i18n="wk.radius">How far you travel</label><select id="w-radius"><option value="5">5 km</option><option value="10">10 km</option><option value="15" selected>15 km</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option></select></div>
+        </div>
+        <div class="f"><label for="w-about" data-i18n="wk.about">About your work</label><textarea id="w-about" maxlength="300" data-i18n-ph="wk.aboutPh"></textarea></div>
+        <div class="f"><span class="lb" data-i18n="wk.location">Work location</span><span class="hint" data-i18n="wk.locHint"></span>
+          <div class="minimap" id="wmap"></div>
+          <button type="button" class="btn light sm" id="wGps" style="justify-self:start"><span data-i18n="wk.gps">Use GPS</span></button></div>
+        <p class="err" id="wkErr" hidden></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn green" type="submit" id="wkSave" data-i18n="wk.create">Join now</button>
+          <button class="btn danger" type="button" id="wkDel" hidden data-i18n="wk.delete">Delete profile</button>
+        </div>
+        <p class="note" data-i18n="wk.public"></p>
+      </form>
+    </section>
+    <section>
+      <div class="section-head"><h2 data-i18n="q.jobs">Jobs near me</h2><a class="btn ghost sm" href="jobs.html" data-i18n="nav.jobs">Jobs</a></div>
+      <div class="list" id="nearJobs"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/worker.js"></script>
+</body>
+</html>

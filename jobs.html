@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Athwala – Jobs near you</title>
+<meta name="theme-color" content="#0d5c3f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="hero slim">
+  <div class="wrap">
+    <h1 data-i18n="jobs.title">Jobs near you</h1>
+    <p data-i18n="jobs.sub">People post the work they need. Call them and agree the price.</p>
+  </div>
+</section>
+<main class="wrap">
+  <div class="cols">
+    <section>
+      <div class="toolbar">
+        <h2 data-i18n="jobs.title">Jobs near you</h2>
+        <div class="f" style="min-width:170px"><select id="catFilter" aria-label="Kind of work"></select></div>
+      </div>
+      <div class="list" id="jobs"><div class="skeleton"></div><div class="skeleton"></div></div>
+    </section>
+    <section class="card" id="post">
+      <h2 data-i18n="jobs.post" style="margin-bottom:12px">Post a job</h2>
+      <div id="postLogin" hidden class="empty" style="border:0;padding:10px">
+        <p data-i18n="jobs.login">Log in to post a job</p>
+        <a class="btn yellow" href="login.html?next=jobs.html%23post" data-i18n="login">Log in</a>
+      </div>
+      <form id="postForm" novalidate hidden>
+        <div class="f"><label for="p-cat" data-i18n="jobs.cat">Kind of work</label><select id="p-cat"></select></div>
+        <div class="f"><label for="p-details" data-i18n="jobs.details">What needs doing</label><textarea id="p-details" maxlength="500" data-i18n-ph="jobs.detailsPh"></textarea></div>
+        <div class="row2">
+          <div class="f"><label for="p-when" data-i18n="jobs.when">When</label><input id="p-when" maxlength="40" data-i18n-ph="jobs.whenPh"></div>
+          <div class="f"><label for="p-phone" data-i18n="jobs.phone">Phone number</label><input id="p-phone" inputmode="tel" maxlength="13" placeholder="07X XXX XXXX" autocomplete="tel"></div>
+        </div>
+        <div class="f"><label for="p-name" data-i18n="jobs.name">Your name</label><input id="p-name" maxlength="40" autocomplete="name"></div>
+        <div class="f"><span class="lb" data-i18n="jobs.where">Where</span><span class="hint" data-i18n="jobs.whereHint"></span>
+          <div class="minimap" id="pmap"></div>
+          <button type="button" class="btn light sm" id="pGps" style="justify-self:start"><span data-i18n="wk.gps">Use GPS</span></button></div>
+        <p class="err" id="postErr" hidden></p>
+        <button class="btn green" type="submit" id="postBtn" data-i18n="jobs.submit">Post job</button>
+        <p class="note" data-i18n="jobs.public"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/jobs.js"></script>
+</body>
+</html>
